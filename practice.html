@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Questions — Reactiveon Hackathon 2026</title>
+    <meta name="description" content="Sharpen your skills before Reactiveon! Practice coding, aptitude, and system design questions across all hackathon tracks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="practice-page">
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="galaxyCanvas"></canvas>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <header class="page-header">
+        <a href="index.html">← Back to Reactiveon</a>
+        <h1>🧠 <span class="text-gradient">Practice Questions</span></h1>
+        <p>Sharpen your skills before the hackathon. 15+ questions across all difficulty levels.</p>
+    </header>
+    <main class="page-content">
+        <div class="stats-bar">
+            <div class="stat-pill"><strong>15+</strong><span>Questions</span></div>
+            <div class="stat-pill"><strong>6</strong><span>Tracks</span></div>
+            <div class="stat-pill"><strong>3</strong><span>Difficulty Levels</span></div>
+        </div>
+        <h2 class="section-heading"><span class="tag tag-easy">Easy</span> Warmup Challenges</h2>
+        <div class="question-list">
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">1. Two Sum</span>
+                    <div class="q-meta"><span class="q-diff tag-easy">Easy</span><span class="q-track">AI/ML</span></div>
+                </div>
+                <p class="q-desc">Given an array of integers and a target, return the indices of two numbers that add up to the target. Each input has exactly one solution.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use a hash map to store the complement (target - num) as you iterate. Check if the current number exists in the map. Time: O(n), Space: O(n).</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">2. Reverse a String</span>
+                    <div class="q-meta"><span class="q-diff tag-easy">Easy</span><span class="q-track">Open</span></div>
+                </div>
+                <p class="q-desc">Write a function that reverses a string in-place. Do not allocate extra space for another array — modify the input array using O(1) extra memory.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use two pointers: one at the start, one at the end. Swap characters and move both pointers inward until they meet.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">3. FizzBuzz</span>
+                    <div class="q-meta"><span class="q-diff tag-easy">Easy</span><span class="q-track">Open</span></div>
+                </div>
+                <p class="q-desc">Print numbers from 1 to n. For multiples of 3, print "Fizz". For multiples of 5, print "Buzz". For multiples of both, print "FizzBuzz".</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Check divisibility using modulo (%). Check for 15 first (both 3 and 5), then 3, then 5, then print the number.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">4. Valid Parentheses</span>
+                    <div class="q-meta"><span class="q-diff tag-easy">Easy</span><span class="q-track">Web3</span></div>
+                </div>
+                <p class="q-desc">Given a string containing just '(', ')', '{', '}', '[', ']', determine if the input string is valid. Brackets must close in the correct order.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use a stack. Push opening brackets, pop and compare for closing brackets. If the stack is empty at the end, it's valid.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">5. Palindrome Check</span>
+                    <div class="q-meta"><span class="q-diff tag-easy">Easy</span><span class="q-track">Health</span></div>
+                </div>
+                <p class="q-desc">Given a string, determine if it is a palindrome, considering only alphanumeric characters and ignoring cases.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Clean the string (lowercase, remove non-alphanumeric), then use two pointers from both ends comparing characters.</div>
+            </div>
+        </div>
+        <h2 class="section-heading"><span class="tag tag-medium">Medium</span> Core Challenges</h2>
+        <div class="question-list">
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">6. Longest Substring Without Repeating Characters</span>
+                    <div class="q-meta"><span class="q-diff tag-medium">Medium</span><span class="q-track">AI/ML</span></div>
+                </div>
+                <p class="q-desc">Given a string, find the length of the longest substring without repeating characters.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Sliding window technique with a Set. Move the right pointer to expand, left pointer to shrink when a duplicate is found. Track the max window size.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">7. Binary Tree Level Order Traversal</span>
+                    <div class="q-meta"><span class="q-diff tag-medium">Medium</span><span class="q-track">CleanTech</span></div>
+                </div>
+                <p class="q-desc">Given the root of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use BFS with a queue. Process all nodes at the current level, then add their children for the next level. Store each level's values as a sub-array.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">8. Design a REST API for a Todo App</span>
+                    <div class="q-meta"><span class="q-diff tag-medium">Medium</span><span class="q-track">Open</span></div>
+                </div>
+                <p class="q-desc">Design RESTful API endpoints for a Todo application that supports CRUD operations, user authentication, and filtering by status.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">GET /todos, POST /todos, PUT /todos/:id, DELETE /todos/:id. Use query params for filtering (?status=done). Auth via JWT in headers. Return proper HTTP status codes.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">9. Merge Intervals</span>
+                    <div class="q-meta"><span class="q-diff tag-medium">Medium</span><span class="q-track">Health</span></div>
+                </div>
+                <p class="q-desc">Given an array of intervals where intervals[i] = [start, end], merge all overlapping intervals and return an array of non-overlapping intervals.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Sort intervals by start time. Iterate and compare the current interval's start with the previous interval's end. If overlapping, merge by extending the end. Time: O(n log n).</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">10. Build a Smart Contract for Voting</span>
+                    <div class="q-meta"><span class="q-diff tag-medium">Medium</span><span class="q-track">Web3</span></div>
+                </div>
+                <p class="q-desc">Design a Solidity smart contract for a simple voting system where users can vote once, and the contract owner can add candidates.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use a mapping(address =&gt; bool) for voter tracking, struct Candidate with name and voteCount, require(!hasVoted[msg.sender]) in the vote function, and onlyOwner modifier for addCandidate.</div>
+            </div>
+        </div>
+        <h2 class="section-heading"><span class="tag tag-hard">Hard</span> Advanced Challenges</h2>
+        <div class="question-list">
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">11. Design a Real-time Chat System</span>
+                    <div class="q-meta"><span class="q-diff tag-hard">Hard</span><span class="q-track">Open</span></div>
+                </div>
+                <p class="q-desc">Design the architecture for a real-time chat application supporting 1-on-1 and group messaging, read receipts, typing indicators, and message persistence.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use WebSockets for real-time communication, Redis for pub/sub and presence tracking, a message queue (Kafka) for reliability, and a NoSQL DB (MongoDB) for message storage. Implement rooms/channels for group chats.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">12. Train a Sentiment Analysis Model</span>
+                    <div class="q-meta"><span class="q-diff tag-hard">Hard</span><span class="q-track">AI/ML</span></div>
+                </div>
+                <p class="q-desc">Build and train a text classification model that can detect positive, negative, and neutral sentiment from social media posts.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use a pre-trained model like BERT or DistilBERT. Fine-tune on a labeled dataset (e.g., Twitter sentiment). Tokenize inputs, add a classification head, train with CrossEntropyLoss. Evaluate with F1-score.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">13. Implement LRU Cache</span>
+                    <div class="q-meta"><span class="q-diff tag-hard">Hard</span><span class="q-track">Gaming</span></div>
+                </div>
+                <p class="q-desc">Design a data structure that follows the constraints of a Least Recently Used (LRU) cache. Implement get() and put() in O(1) time.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Combine a HashMap with a Doubly Linked List. The map stores key → node references. The linked list maintains usage order. On access, move to head. On eviction, remove tail.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">14. Build a Carbon Footprint Calculator API</span>
+                    <div class="q-meta"><span class="q-diff tag-hard">Hard</span><span class="q-track">CleanTech</span></div>
+                </div>
+                <p class="q-desc">Design and implement an API that calculates a user's carbon footprint based on their transportation, energy usage, diet, and shopping habits.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Create category-specific models with emission factors (kg CO₂ per unit). API accepts activity data, multiplies by factors, and returns breakdown + total. Use official EPA/DEFRA emission factors for accuracy.</div>
+            </div>
+            <div class="question-card" onclick="this.querySelector('.q-answer').classList.toggle('show'); this.querySelector('.q-toggle').textContent = this.querySelector('.q-answer').classList.contains('show') ? '▲ Hide Hint' : '▼ Show Hint'">
+                <div class="q-header">
+                    <span class="q-title">15. Design a Multiplayer Game Server</span>
+                    <div class="q-meta"><span class="q-diff tag-hard">Hard</span><span class="q-track">Gaming</span></div>
+                </div>
+                <p class="q-desc">Architect a server that supports real-time multiplayer gameplay with state synchronization, lag compensation, and matchmaking for up to 100 concurrent players.</p>
+                <span class="q-toggle">▼ Show Hint</span>
+                <div class="q-answer">Use UDP for game state (low latency), server-authoritative model (prevent cheating), tick rate of 60Hz, client-side prediction with server reconciliation, interpolation for smooth rendering, and an ELO-based matchmaking system.</div>
+            </div>
+        </div>
+    </main>
+    <footer class="page-footer">
+        <p>© 2026 Reactiveon Hackathon. Practice makes the champion! 🏆</p>
+    </footer>
+</body>
+</html>

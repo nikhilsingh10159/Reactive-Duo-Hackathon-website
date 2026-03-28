@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reactiveon — Where Innovation Meets Reaction | Hackathon 2026</title>
+    <meta name="description" content="Reactiveon is the ultimate 48-hour hackathon for students and developers. Build, innovate, and compete on a global stage. Registration is now open!">
+    <meta name="keywords" content="hackathon, coding, innovation, students, developers, reactiveon, reactive duo">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="galaxyCanvas"></canvas>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">R</div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+            <p class="loader-text">Initializing Reactiveon...</p>
+        </div>
+    </div>
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo" id="navLogo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">REACTIVEON</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+            <li><a href="#specs" class="nav-link" data-text="Specs">Specs</a></li>
+            <li><a href="#tracks" class="nav-link" data-text="Tracks">Tracks</a></li>
+            <li><a href="#timeline" class="nav-link" data-text="Timeline">Timeline</a></li>
+            <li><a href="#prizes" class="nav-link" data-text="Prizes">Prizes</a></li>
+            <li><a href="#faq" class="nav-link" data-text="FAQ">FAQ</a></li>
+        </ul>
+        <a href="#register" class="nav-cta" id="navCta" data-magnetic>
+            <span>Register Now</span>
+            <i data-lucide="arrow-right" class="nav-cta-icon"></i>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#about" class="mobile-link">About</a></li>
+            <li><a href="#specs" class="mobile-link">Specs</a></li>
+            <li><a href="#tracks" class="mobile-link">Tracks</a></li>
+            <li><a href="#timeline" class="mobile-link">Timeline</a></li>
+            <li><a href="#prizes" class="mobile-link">Prizes</a></li>
+            <li><a href="#faq" class="mobile-link">FAQ</a></li>
+            <li><a href="#register" class="mobile-link mobile-cta">Register Now</a></li>
+        </ul>
+    </div>
+    <section class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge" id="heroBadge">
+                <span class="badge-dot"></span>
+                <span>Registration Open — Limited Spots</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">
+                <span class="title-line">Where</span>
+                <span class="title-line title-gradient">Innovation</span>
+                <span class="title-line">Meets <span class="title-highlight">Reaction.</span></span>
+            </h1>
+            <p class="hero-slogan" id="heroSlogan">Reactiveon — Where Innovation Meets Reaction</p>
+            <p class="hero-desc" id="heroDesc">
+                Join 2000+ students in the ultimate 48-hour coding marathon. Build groundbreaking projects, learn from industry mentors, and compete for ₹5,00,000+ in prizes.
+            </p>
+            <div class="hero-actions" id="heroActions">
+                <a href="#register" class="btn-primary btn-glow" id="heroCta" data-magnetic>
+                    <span>Join the Hackathon</span>
+                    <i data-lucide="rocket" class="btn-icon"></i>
+                </a>
+                <a href="#tracks" class="btn-outline" id="heroExplore" data-magnetic>
+                    <span>Explore Tracks</span>
+                    <i data-lucide="chevrons-down" class="btn-icon"></i>
+                </a>
+            </div>
+            <div class="hero-stats" id="heroStats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="2000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Participants</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="48">0</span><span class="stat-plus">hrs</span>
+                    <span class="stat-label">of Hacking</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Mentors</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="5">0</span><span class="stat-plus">L+</span>
+                    <span class="stat-label">In Prizes</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator" style="bottom: 1.2rem;">
+            <span>Scroll to explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+    <section class="section" id="about">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">About the Event</span>
+                <h2 class="section-title">More Than a Hackathon.<br><span class="text-gradient">A Movement.</span></h2>
+                <p class="section-desc">Reactiveon empowers student creators to ship innovative products, collaborate with global talent, and launch their ideas into reality — all in 48 hours.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="zap"></i></div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-desc">Focus on speed and efficiency using modern reactive frameworks, APIs, and cutting-edge dev tools.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="users"></i></div>
+                    <h3 class="feature-title">Mentor Led</h3>
+                    <p class="feature-desc">Get direct mentorship and feedback from industry experts from Google, Microsoft, and top startups.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="globe"></i></div>
+                    <h3 class="feature-title">Global Stage</h3>
+                    <p class="feature-desc">Compete with teams worldwide, get featured on our platform, and showcase your project to investors.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="trophy"></i></div>
+                    <h3 class="feature-title">Epic Prizes</h3>
+                    <p class="feature-desc">Win from a massive prize pool of ₹5,00,000+ including cash, gadgets, internships, and cloud credits.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="code-2"></i></div>
+                    <h3 class="feature-title">Workshops</h3>
+                    <p class="feature-desc">Hands-on workshops on AI/ML, Web3, Cloud, and System Design by industry professionals.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+                <div class="feature-card" data-animate="fade-up" data-tilt>
+                    <div class="feature-icon-wrap"><i data-lucide="sparkles"></i></div>
+                    <h3 class="feature-title">Networking</h3>
+                    <p class="feature-desc">Connect with 2000+ developers, founders, and tech leaders in dedicated networking sessions.</p>
+                    <div class="feature-card-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="sponsors">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Trusted By</span>
+                <h2 class="section-title">Our <span class="text-gradient">Sponsors & Partners</span></h2>
+                <p class="section-desc">Backed by leading tech companies and communities worldwide.</p>
+            </div>
+            <div class="sponsors-grid" data-animate="fade-up">
+                <div class="sponsor-card"><span class="sponsor-logo">Google</span><span class="sponsor-type">Platinum Sponsor</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">Microsoft</span><span class="sponsor-type">Gold Sponsor</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">GitHub</span><span class="sponsor-type">Platform Partner</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">AWS</span><span class="sponsor-type">Cloud Partner</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">Vercel</span><span class="sponsor-type">Hosting Partner</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">MongoDB</span><span class="sponsor-type">Database Partner</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">Figma</span><span class="sponsor-type">Design Partner</span></div>
+                <div class="sponsor-card"><span class="sponsor-logo">Devfolio</span><span class="sponsor-type">Hackathon Partner</span></div>
+            </div>
+            <div class="past-highlights" data-animate="fade-up">
+                <h3 class="highlights-title">Past Hackathon <span class="text-gradient">Highlights</span></h3>
+                <div class="highlights-grid">
+                    <div class="highlight-stat"><span class="highlight-num" data-count="5000">0</span><span class="highlight-plus">+</span><span class="highlight-label">Participants Last Year</span></div>
+                    <div class="highlight-stat"><span class="highlight-num" data-count="120">0</span><span class="highlight-plus">+</span><span class="highlight-label">Projects Funded</span></div>
+                    <div class="highlight-stat"><span class="highlight-num" data-count="50">0</span><span class="highlight-plus">+</span><span class="highlight-label">Hiring Partners</span></div>
+                    <div class="highlight-stat"><span class="highlight-num" data-count="25">0</span><span class="highlight-plus">+</span><span class="highlight-label">Countries Represented</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="specs">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Specifications</span>
+                <h2 class="section-title">Event <span class="text-gradient">Details</span></h2>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="calendar-days"></i></div>
+                    <div class="spec-info"><h4>Date</h4><p>April 20–22, 2026</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="clock"></i></div>
+                    <div class="spec-info"><h4>Duration</h4><p>48 Hours Non-Stop</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="map-pin"></i></div>
+                    <div class="spec-info"><h4>Mode</h4><p>Hybrid (Online + Offline)</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="users"></i></div>
+                    <div class="spec-info"><h4>Team Size</h4><p>2–4 Members</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="graduation-cap"></i></div>
+                    <div class="spec-info"><h4>Eligibility</h4><p>All College Students</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="ticket"></i></div>
+                    <div class="spec-info"><h4>Entry Fee</h4><p>Absolutely Free</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="wifi"></i></div>
+                    <div class="spec-info"><h4>Perks</h4><p>Food, Swag, Certificates</p></div>
+                </div>
+                <div class="spec-card" data-animate="fade-up">
+                    <div class="spec-icon"><i data-lucide="award"></i></div>
+                    <div class="spec-info"><h4>Prize Pool</h4><p>₹5,00,000+</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="tracks">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Hackathon Tracks</span>
+                <h2 class="section-title">Choose Your <span class="text-gradient">Arena</span></h2>
+                <p class="section-desc">Pick the domain that excites you most. Each track is judged independently with dedicated prizes and mentors.</p>
+            </div>
+            <div class="tracks-grid">
+                <div class="track-card" data-animate="fade-up" data-tilt>
+                    <div class="track-number">01</div>
+                    <div class="track-icon-wrap"><i data-lucide="brain"></i></div>
+                    <h3 class="track-title">AI & Machine Learning</h3>
+                    <p class="track-desc">Build intelligent agents, generative AI tools, or automation pipelines using LLMs, computer vision, and NLP.</p>
+                    <div class="track-tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">OpenAI</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+                <div class="track-card" data-animate="fade-up" data-tilt>
+                    <div class="track-number">02</div>
+                    <div class="track-icon-wrap"><i data-lucide="shield"></i></div>
+                    <h3 class="track-title">Web3 & Blockchain</h3>
+                    <p class="track-desc">Create decentralized applications, smart contracts, or DeFi protocols that redefine digital ownership.</p>
+                    <div class="track-tags"><span class="tag">Solidity</span><span class="tag">Ethereum</span><span class="tag">IPFS</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+                <div class="track-card" data-animate="fade-up" data-tilt>
+                    <div class="track-number">03</div>
+                    <div class="track-icon-wrap"><i data-lucide="heart-pulse"></i></div>
+                    <h3 class="track-title">Health & Wellness</h3>
+                    <p class="track-desc">Design solutions that improve mental health, fitness tracking, telemedicine, or accessibility tools.</p>
+                    <div class="track-tags"><span class="tag">React</span><span class="tag">IoT</span><span class="tag">APIs</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+                <div class="track-card" data-animate="fade-up" data-tilt>
+                    <div class="track-number">04</div>
+                    <div class="track-icon-wrap"><i data-lucide="leaf"></i></div>
+                    <h3 class="track-title">Sustainability & CleanTech</h3>
+                    <p class="track-desc">Tackle climate change, build carbon trackers, energy monitoring systems, or sustainable supply chain tools.</p>
+                    <div class="track-tags"><span class="tag">Node.js</span><span class="tag">Data Viz</span><span class="tag">Cloud</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+                <div class="track-card" data-animate="fade-up" data-tilt>
+                    <div class="track-number">05</div>
+                    <div class="track-icon-wrap"><i data-lucide="gamepad-2"></i></div>
+                    <h3 class="track-title">Gaming & XR</h3>
+                    <p class="track-desc">Develop immersive games, AR/VR experiences, or interactive simulations that push creative boundaries.</p>
+                    <div class="track-tags"><span class="tag">Unity</span><span class="tag">Three.js</span><span class="tag">WebXR</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+                <div class="track-card track-card-open" data-animate="fade-up" data-tilt>
+                    <div class="track-number">06</div>
+                    <div class="track-icon-wrap"><i data-lucide="lightbulb"></i></div>
+                    <h3 class="track-title">Open Innovation</h3>
+                    <p class="track-desc">Got an idea that doesn't fit any track? This is your playground — bring any creative project to life.</p>
+                    <div class="track-tags"><span class="tag">Any Stack</span><span class="tag">Creative</span><span class="tag">Wild Card</span></div>
+                    <div class="track-card-border"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="timeline">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Schedule</span>
+                <h2 class="section-title">Event <span class="text-gradient">Timeline</span></h2>
+            </div>
+            <div class="timeline" id="timelineContainer">
+                <div class="timeline-line"></div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">March 1 – April 15</span>
+                        <h4>Registration Opens</h4>
+                        <p>Sign up your team, choose a track, and start brainstorming your project idea.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 18</span>
+                        <h4>Opening Ceremony</h4>
+                        <p>Kickoff keynote, sponsor talks, and networking session with mentors.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 19</span>
+                        <h4>Workshops & Team Formation</h4>
+                        <p>Hands-on workshops on AI, Cloud, and Design Thinking. Find teammates.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 20, 9:00 AM</span>
+                        <h4>Hacking Begins 🚀</h4>
+                        <p>The clock starts. 48 hours to build something incredible.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 21</span>
+                        <h4>Midpoint Check-in</h4>
+                        <p>Present your progress to mentors for guidance and feedback.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 22, 9:00 AM</span>
+                        <h4>Submission Deadline</h4>
+                        <p>Submit your project on Devfolio. Final presentations begin.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-animate="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 22, 5:00 PM</span>
+                        <h4>Awards & Closing Ceremony 🏆</h4>
+                        <p>Winners announced, prizes distributed, and after-party!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="prizes">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Rewards</span>
+                <h2 class="section-title">What You <span class="text-gradient">Win</span></h2>
+                <p class="section-desc">Compete for a massive prize pool plus exclusive perks and opportunities.</p>
+            </div>
+            <div class="prizes-grid">
+                <div class="prize-card prize-silver" data-animate="fade-up" data-tilt>
+                    <div class="prize-rank">2nd</div>
+                    <div class="prize-icon">🥈</div>
+                    <h3 class="prize-title">Runner Up</h3>
+                    <p class="prize-amount">₹1,00,000</p>
+                    <ul class="prize-perks">
+                        <li><i data-lucide="check"></i> Cash Prize</li>
+                        <li><i data-lucide="check"></i> Cloud Credits</li>
+                        <li><i data-lucide="check"></i> Swag Kit</li>
+                    </ul>
+                </div>
+                <div class="prize-card prize-gold" data-animate="fade-up" data-tilt>
+                    <div class="prize-rank">1st</div>
+                    <div class="prize-crown">👑</div>
+                    <div class="prize-icon">🏆</div>
+                    <h3 class="prize-title">Grand Champion</h3>
+                    <p class="prize-amount">₹2,50,000</p>
+                    <ul class="prize-perks">
+                        <li><i data-lucide="check"></i> Cash Prize</li>
+                        <li><i data-lucide="check"></i> Internship Offers</li>
+                        <li><i data-lucide="check"></i> Cloud Credits</li>
+                        <li><i data-lucide="check"></i> Premium Swag Kit</li>
+                    </ul>
+                </div>
+                <div class="prize-card prize-bronze" data-animate="fade-up" data-tilt>
+                    <div class="prize-rank">3rd</div>
+                    <div class="prize-icon">🥉</div>
+                    <h3 class="prize-title">Second Runner Up</h3>
+                    <p class="prize-amount">₹50,000</p>
+                    <ul class="prize-perks">
+                        <li><i data-lucide="check"></i> Cash Prize</li>
+                        <li><i data-lucide="check"></i> Swag Kit</li>
+                        <li><i data-lucide="check"></i> Certificates</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bonus-prizes" data-animate="fade-up">
+                <h3>+ Track-wise Prizes & Special Awards</h3>
+                <div class="bonus-tags">
+                    <span class="bonus-tag"><i data-lucide="star"></i> Best UI/UX</span>
+                    <span class="bonus-tag"><i data-lucide="star"></i> Best Use of AI</span>
+                    <span class="bonus-tag"><i data-lucide="star"></i> Most Innovative</span>
+                    <span class="bonus-tag"><i data-lucide="star"></i> People's Choice</span>
+                    <span class="bonus-tag"><i data-lucide="star"></i> Best Freshman Team</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="judges">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Industry Experts</span>
+                <h2 class="section-title">Meet Our <span class="text-gradient">Judges & Mentors</span></h2>
+                <p class="section-desc">Learn from and be evaluated by the best minds in tech.</p>
+            </div>
+            <div class="judges-grid">
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #22d3ee">AK</div>
+                    <h4 class="judge-name">Aanya Kumar</h4>
+                    <p class="judge-company">Google</p>
+                    <p class="judge-role">Senior ML Engineer</p>
+                </div>
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #a855f7">RS</div>
+                    <h4 class="judge-name">Rohan Singh</h4>
+                    <p class="judge-company">Microsoft</p>
+                    <p class="judge-role">Principal PM</p>
+                </div>
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #ec4899">PM</div>
+                    <h4 class="judge-name">Priya Mehta</h4>
+                    <p class="judge-company">Meta</p>
+                    <p class="judge-role">Staff Engineer</p>
+                </div>
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #6366f1">VR</div>
+                    <h4 class="judge-name">Vikram Rao</h4>
+                    <p class="judge-company">Amazon</p>
+                    <p class="judge-role">SDE III</p>
+                </div>
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #22c55e">SG</div>
+                    <h4 class="judge-name">Sara Gupta</h4>
+                    <p class="judge-company">Stripe</p>
+                    <p class="judge-role">Tech Lead</p>
+                </div>
+                <div class="judge-card" data-animate="fade-up" data-tilt>
+                    <div class="judge-avatar" style="--avatar-color: #f59e0b">DT</div>
+                    <h4 class="judge-name">Dev Thakur</h4>
+                    <p class="judge-company">OpenAI</p>
+                    <p class="judge-role">Research Scientist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="profile-section" id="profile">
+        <div class="profile-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Your Dashboard</span>
+                <h2 class="section-title">Hacker <span class="text-gradient">Progress</span></h2>
+                <p class="section-desc">Track your journey, monitor your growth, and see how you stack up.</p>
+            </div>
+            <div class="profile-grid">
+                <div class="profile-card" data-animate="fade-up">
+                    <h3><i data-lucide="grid-3x3" class="card-icon"></i> Contribution Activity</h3>
+                    <div class="contribution-grid" id="contribGrid"></div>
+                    <div class="contrib-legend">
+                        Less
+                        <span style="background: rgba(34,211,238,0.06)"></span>
+                        <span style="background: rgba(34,211,238,0.15)"></span>
+                        <span style="background: rgba(34,211,238,0.3)"></span>
+                        <span style="background: rgba(34,211,238,0.5)"></span>
+                        <span style="background: rgba(34,211,238,0.75)"></span>
+                        More
+                    </div>
+                </div>
+                <div class="profile-card" data-animate="fade-up">
+                    <h3><i data-lucide="trending-up" class="card-icon"></i> Skill Progress</h3>
+                    <div class="progress-bars">
+                        <div class="progress-item">
+                            <label>Frontend Development <span>85%</span></label>
+                            <div class="progress-bar-track"><div class="progress-bar-fill" data-width="85"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <label>Backend & APIs <span>72%</span></label>
+                            <div class="progress-bar-track"><div class="progress-bar-fill" data-width="72"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <label>AI / Machine Learning <span>58%</span></label>
+                            <div class="progress-bar-track"><div class="progress-bar-fill" data-width="58"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <label>System Design <span>45%</span></label>
+                            <div class="progress-bar-track"><div class="progress-bar-fill" data-width="45"></div></div>
+                        </div>
+                        <div class="progress-item">
+                            <label>DevOps & Cloud <span>63%</span></label>
+                            <div class="progress-bar-track"><div class="progress-bar-fill" data-width="63"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="leaderboard">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Rankings</span>
+                <h2 class="section-title">Hacker <span class="text-gradient">Leaderboard</span></h2>
+                <p class="section-desc">Top performers from past Reactiveon hackathons.</p>
+            </div>
+            <div class="leaderboard-table" data-animate="fade-up">
+                <div class="lb-header"><span>#</span><span>Hacker</span><span>Track</span><span>Score</span></div>
+                <div class="lb-row lb-gold"><span class="lb-rank">1</span><span class="lb-name">🥇 Aarav Patel</span><span class="lb-track">AI/ML</span><span class="lb-score">985</span></div>
+                <div class="lb-row lb-silver"><span class="lb-rank">2</span><span class="lb-name">🥈 Isha Nair</span><span class="lb-track">Web3</span><span class="lb-score">962</span></div>
+                <div class="lb-row lb-bronze"><span class="lb-rank">3</span><span class="lb-name">🥉 Karan Joshi</span><span class="lb-track">Health</span><span class="lb-score">948</span></div>
+                <div class="lb-row"><span class="lb-rank">4</span><span class="lb-name">Meera Shah</span><span class="lb-track">CleanTech</span><span class="lb-score">931</span></div>
+                <div class="lb-row"><span class="lb-rank">5</span><span class="lb-name">Arjun Reddy</span><span class="lb-track">Gaming</span><span class="lb-score">918</span></div>
+                <div class="lb-row"><span class="lb-rank">6</span><span class="lb-name">Zara Khan</span><span class="lb-track">Open</span><span class="lb-score">905</span></div>
+                <div class="lb-row"><span class="lb-rank">7</span><span class="lb-name">Rahul Verma</span><span class="lb-track">AI/ML</span><span class="lb-score">892</span></div>
+                <div class="lb-row"><span class="lb-rank">8</span><span class="lb-name">Diya Bhatt</span><span class="lb-track">Web3</span><span class="lb-score">880</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="faq">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Got Questions?</span>
+                <h2 class="section-title">Frequently <span class="text-gradient">Asked</span></h2>
+            </div>
+            <div class="faq-container" data-animate="fade-up">
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-answer-1">
+                        <span>Who can participate in Reactiveon?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1">
+                        <p>Any college student currently enrolled in an undergraduate or postgraduate program can participate. No prior hackathon experience is required!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-answer-2">
+                        <span>Do I need a team to register?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2">
+                        <p>You can register solo and join our team formation session before the hackathon, or register with a team of 2–4 members.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-answer-3">
+                        <span>Is there a registration fee?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3">
+                        <p>No! Reactiveon is completely free to participate. We also provide free food, swag, and cloud credits to all participants.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-answer-4">
+                        <span>What should I bring?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-4">
+                        <p>Bring your laptop, charger, and your best ideas! For offline participants, we recommend bringing a sleeping bag for the overnight session.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-answer-5">
+                        <span>Can I use pre-written code or templates?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-5">
+                        <p>You can use open-source libraries and frameworks, but the core project must be built during the hackathon. Pre-existing projects are not allowed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-answer-6">
+                        <span>Will I receive a certificate?</span>
+                        <i data-lucide="plus" class="faq-icon"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-6">
+                        <p>Yes! All participants who submit a project will receive a participation certificate. Winners get special achievement certificates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="register">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-label">Join Us</span>
+                <h2 class="section-title">Register for <span class="text-gradient">Reactiveon</span></h2>
+                <p class="section-desc">Secure your spot now. Limited seats available!</p>
+            </div>
+            <div class="registration-wrapper" data-animate="fade-up">
+                <div class="registration-info">
+                    <h3>Why Register?</h3>
+                    <ul class="reg-benefits">
+                        <li>
+                            <div class="reg-benefit-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div><h4>Free Entry</h4><p>Zero cost. Zero barriers. Just pure innovation.</p></div>
+                        </li>
+                        <li>
+                            <div class="reg-benefit-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div><h4>Mentorship Access</h4><p>1-on-1 sessions with industry experts from top companies.</p></div>
+                        </li>
+                        <li>
+                            <div class="reg-benefit-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div><h4>Exclusive Swag</h4><p>T-shirts, stickers, cloud credits, and surprise goodies.</p></div>
+                        </li>
+                        <li>
+                            <div class="reg-benefit-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div><h4>Career Opportunities</h4><p>Get noticed by recruiters and win internship offers.</p></div>
+                        </li>
+                    </ul>
+                    <div class="reg-countdown">
+                        <h4>Registration Closes In</h4>
+                        <div class="countdown-timer" id="countdownTimer">
+                            <div class="countdown-block">
+                                <span class="countdown-num" id="countdown-days">00</span>
+                                <span class="countdown-label">Days</span>
+                            </div>
+                            <div class="countdown-sep">:</div>
+                            <div class="countdown-block">
+                                <span class="countdown-num" id="countdown-hours">00</span>
+                                <span class="countdown-label">Hours</span>
+                            </div>
+                            <div class="countdown-sep">:</div>
+                            <div class="countdown-block">
+                                <span class="countdown-num" id="countdown-mins">00</span>
+                                <span class="countdown-label">Mins</span>
+                            </div>
+                            <div class="countdown-sep">:</div>
+                            <div class="countdown-block">
+                                <span class="countdown-num" id="countdown-secs">00</span>
+                                <span class="countdown-label">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="registration-form-card">
+                    <div class="form-card-header">
+                        <div class="form-card-dots"><span></span><span></span><span></span></div>
+                        <span class="form-card-title">candidate_application.exe</span>
+                    </div>
+                    <form class="registration-form" id="registrationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-name">Full Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="user" class="input-icon"></i>
+                                    <input type="text" id="reg-name" placeholder="Alex Rivera" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email Address <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="mail" class="input-icon"></i>
+                                    <input type="email" id="reg-email" placeholder="alex@example.com" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-phone">Phone Number <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="phone" class="input-icon"></i>
+                                    <input type="tel" id="reg-phone" placeholder="+91 98765 43210" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-college">College / University <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="building-2" class="input-icon"></i>
+                                    <input type="text" id="reg-college" placeholder="MIT, Harvard, IIT..." required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-year">Year of Study <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="graduation-cap" class="input-icon"></i>
+                                    <select id="reg-year" required>
+                                        <option value="" disabled selected>Select Year</option>
+                                        <option value="1">1st Year</option>
+                                        <option value="2">2nd Year</option>
+                                        <option value="3">3rd Year</option>
+                                        <option value="4">4th Year</option>
+                                        <option value="pg">Post Graduate</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-track">Preferred Track <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="target" class="input-icon"></i>
+                                    <select id="reg-track" required>
+                                        <option value="" disabled selected>Select Track</option>
+                                        <option value="ai">AI & Machine Learning</option>
+                                        <option value="web3">Web3 & Blockchain</option>
+                                        <option value="health">Health & Wellness</option>
+                                        <option value="sustainability">Sustainability & CleanTech</option>
+                                        <option value="gaming">Gaming & XR</option>
+                                        <option value="open">Open Innovation</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-github">GitHub / Portfolio URL</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="github" class="input-icon"></i>
+                                <input type="url" id="reg-github" placeholder="https://github.com/yourprofile">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-idea">Project Idea (Optional)</label>
+                            <div class="input-wrapper textarea-wrapper">
+                                <i data-lucide="message-square" class="input-icon"></i>
+                                <textarea id="reg-idea" placeholder="Briefly describe your project idea..." rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-checkbox">
+                            <input type="checkbox" id="reg-agree" required>
+                            <label for="reg-agree">I agree to the <a href="code-of-conduct.html" target="_blank" rel="noopener" class="form-link">Code of Conduct</a> and <a href="terms.html" target="_blank" rel="noopener" class="form-link">Terms & Conditions</a></label>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submitBtn" data-magnetic>
+                            <span class="btn-submit-text">Submit Application</span>
+                            <span class="btn-submit-loader" id="submitLoader">
+                                <span class="spinner"></span> Processing...
+                            </span>
+                            <i data-lucide="send" class="btn-icon"></i>
+                        </button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        <div class="success-icon">🎉</div>
+                        <h3>Application Submitted!</h3>
+                        <p>Welcome to Reactiveon. We'll send you a confirmation email shortly.</p>
+                        <a href="practice.html" target="_blank" rel="noopener" class="btn-primary btn-practice" style="margin-top: 1.5rem; display: inline-flex;">
+                            <span>Go to Practice Questions</span>
+                            <i data-lucide="external-link" class="btn-icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>⚡ REACTIVEON</span><span>🔥 48 HOURS</span><span>🏆 ₹5L+ PRIZES</span>
+                <span>🧠 AI & ML</span><span>🌍 GLOBAL TEAMS</span><span>🚀 INNOVATE</span>
+                <span>💻 BUILD</span><span>🎯 COMPETE</span>
+                <span>⚡ REACTIVEON</span><span>🔥 48 HOURS</span><span>🏆 ₹5L+ PRIZES</span>
+                <span>🧠 AI & ML</span><span>🌍 GLOBAL TEAMS</span><span>🚀 INNOVATE</span>
+                <span>💻 BUILD</span><span>🎯 COMPETE</span>
+            </div>
+        </div>
+    </section>
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-icon">⚡</span> REACTIVEON
+                    </a>
+                    <p class="footer-tagline">Where Innovation Meets Reaction</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                        <a href="#" class="social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-link" aria-label="Discord"><i data-lucide="message-circle"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Event</h4>
+                        <a href="#about">About</a>
+                        <a href="#tracks">Tracks</a>
+                        <a href="#timeline">Schedule</a>
+                        <a href="#prizes">Prizes</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="code-of-conduct.html" target="_blank" rel="noopener">Code of Conduct</a>
+                        <a href="terms.html" target="_blank" rel="noopener">Terms & Conditions</a>
+                        <a href="#">Judging Criteria</a>
+                        <a href="#">Media Kit</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <a href="mailto:hello@reactiveon.dev">hello@reactiveon.dev</a>
+                        <a href="#">Discord Community</a>
+                        <a href="#">Sponsor Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Reactiveon. Built with ❤️ by Reactive Duo for the Hackathon Community.</p>
+                <p class="footer-made">Made with HTML, CSS, JS, GSAP & Galaxy Canvas</p>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" aria-label="Scroll to top">
+        <i data-lucide="chevron-up"></i>
+    </button>
+    <div class="sticky-cta" id="stickyCta">
+        <a href="#register" class="sticky-cta-btn">
+            <i data-lucide="rocket" style="width:16px;height:16px;"></i>
+            <span>Register Now</span>
+        </a>
+    </div>
+    <div class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">
+        <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+    </div>
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <span class="chatbot-avatar">⚡</span>
+                <div><strong>Reactiveon AI</strong><span class="chatbot-status">Online</span></div>
+            </div>
+            <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-msg bot">Hey! 👋 I'm the Reactiveon AI assistant. Ask me anything about the hackathon!</div>
+        </div>
+        <div class="chatbot-input-wrap">
+            <input type="text" id="chatbotInput" placeholder="Ask about the hackathon..." autocomplete="off">
+            <button id="chatbotSend" aria-label="Send message"><i data-lucide="send" style="width:16px;height:16px;"></i></button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
